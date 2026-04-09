@@ -9,6 +9,18 @@ namespace margelo::nitro::nitrovector
     }
     std::shared_ptr<HybridPathSpec> HybridVectorEngine::parseSvgPath(const std::string &d)
     {
-        return std::make_shared<HybridPath>(SVGPathParser::parse(d));
+        if (d.empty())
+        {
+            return std::make_shared<HybridPath>();
+        }
+
+        try
+        {
+            return std::make_shared<HybridPath>(SVGPathParser::parse(d));
+        }
+        catch (const std::exception &e)
+        {
+            return std::make_shared<HybridPath>();
+        }
     }
 }

@@ -5,9 +5,12 @@ set (PACKAGE_NAME NitroVector)
 set (CMAKE_VERBOSE_MAKEFILE ON)
 set (CMAKE_CXX_STANDARD 20)
 
+file(GLOB_RECURSE CPP_SOURCES "../cpp/*.cpp")
+
 # Define C++ library and add all sources
 add_library(${PACKAGE_NAME} SHARED
         src/main/cpp/cpp-adapter.cpp
+        ${CPP_SOURCES}
 )
 
 # Add Nitrogen specs :)

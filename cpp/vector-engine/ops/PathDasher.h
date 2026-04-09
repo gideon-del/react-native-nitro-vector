@@ -1,4 +1,5 @@
 #include "../path/CompoundPath.h"
+#include <vector>
 class PathDasher
 {
 public:

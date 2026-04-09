@@ -1,5 +1,7 @@
 #include "BooleanOperator.h"
 #include "../bezier/BezierClipper.h"
+#include <vector>
+#include <unordered_map>
 struct PairHash
 {
     size_t operator()(const std::pair<int, size_t> &p) const

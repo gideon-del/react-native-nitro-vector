@@ -15,7 +15,7 @@
 #include <fbjni/fbjni.h>
 #include <NitroModules/HybridObjectRegistry.hpp>
 
-
+#include "HybridVectorEngine.hpp"
 
 namespace margelo::nitro::nitrovector {
 
@@ -35,7 +35,15 @@ void registerAllNatives() {
   
 
   // Register Nitro Hybrid Objects
-  
+  HybridObjectRegistry::registerHybridObjectConstructor(
+    "VectorEngine",
+    []() -> std::shared_ptr<HybridObject> {
+      static_assert(std::is_default_constructible_v<HybridVectorEngine>,
+                    "The HybridObject \"HybridVectorEngine\" is not default-constructible! "
+                    "Create a public constructor that takes zero arguments to be able to autolink this HybridObject.");
+      return std::make_shared<HybridVectorEngine>();
+    }
+  );
 }
 
 } // namespace margelo::nitro::nitrovector

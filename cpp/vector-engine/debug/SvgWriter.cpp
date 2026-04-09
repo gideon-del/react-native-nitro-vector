@@ -1,6 +1,6 @@
 #include "SvgWriter.h"
 #include <fstream>
-
+#include <vector>
 void SvgWriter::point(Vec2 p, std::string color, double radius)
 {
     content_ << "<circle cx=\"" << p.x << "\" cy=\"" << p.y << "\" r=\""

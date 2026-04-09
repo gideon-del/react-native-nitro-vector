@@ -20,21 +20,21 @@ export interface Path extends HybridObject<{
   lineTo(point: Vec2JS): void
 
   curveTo(cp1: Vec2JS, cp2: Vec2JS, cp3: Vec2JS): void
-  pointAt(t: number): Vec2JS
-  tangentAt(t: number): Vec2JS
-  normalAt(t: number): Vec2JS
+  // pointAt(t: number): Vec2JS
+  // tangentAt(t: number): Vec2JS
+  // normalAt(t: number): Vec2JS
 
-  offset(distance: number): Path
-  unite(otherPath: Path): Path
-  subtract(otherPath: Path): Path
-  intersect(otherPath: Path): Path
+  // offset(distance: number): Path
+  // unite(otherPath: Path): Path
+  // subtract(otherPath: Path): Path
+  // intersect(otherPath: Path): Path
 
   close(): void
-  getBounds(): RectJS
-  pointCount(): number
-  getLength(): number
-  curvatureAt(t: number): number
-  flatten(): Vec2JS[]
+  // getBounds(): RectJS
+  // pointCount(): number
+  // getLength(): number
+  // curvatureAt(t: number): number
+  // flatten(): Vec2JS[]
   toSvgString(): string
 }
 

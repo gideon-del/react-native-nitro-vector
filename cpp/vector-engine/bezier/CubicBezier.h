@@ -2,6 +2,7 @@
 #include "../math/vec2.h"
 #include "../math/Primitives.h"
 #include <optional>
+#include <vector>
 struct ClosestPointResult
 {
     double t;

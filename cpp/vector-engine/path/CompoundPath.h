@@ -1,6 +1,6 @@
 #pragma once
 #include "Path.h"
-
+#include <vector>
 enum class FillRule
 {
     NonZero,

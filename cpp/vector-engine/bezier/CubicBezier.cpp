@@ -1,5 +1,6 @@
 #include "CubicBezier.h"
 #include "BezierClipper.h"
+#include <vector>
 constexpr double GaussWeights5[] = {
     0.5688888888888889,
     0.4786286704993665,
@@ -364,15 +365,8 @@ std::optional<std::pair<double, double>> CubicBezier::selfIntersection() const
         {
             CubicBezier seg1 = BezierClipper::extractSubcurve(*this, splits[i], splits[i + 1]);
             CubicBezier seg2 = BezierClipper::extractSubcurve(*this, splits[j], splits[j + 1]);
-            // Debug
-            std::cout << "checking seg[" << splits[i] << "," << splits[i + 1] << "]"
-                      << " vs seg[" << splits[j] << "," << splits[j + 1] << "]\n";
-            std::cout << "  boxes intersect: "
-                      << seg1.boundingBox().intersects(seg2.boundingBox()) << "\n";
 
             auto intersections = BezierClipper::findIntersections(seg1, seg2);
-            std::cout << "  intersections found: " << intersections.size() << "\n";
-
             if (!intersections.empty())
             {
                 double t1 = splits[i] + intersections[0].t1 * (splits[i + 1] - splits[i]);

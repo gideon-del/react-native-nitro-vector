@@ -15,16 +15,8 @@
 
 // Forward declaration of `Vec2JS` to properly resolve imports.
 namespace margelo::nitro::nitrovector { struct Vec2JS; }
-// Forward declaration of `HybridPathSpec` to properly resolve imports.
-namespace margelo::nitro::nitrovector { class HybridPathSpec; }
-// Forward declaration of `RectJS` to properly resolve imports.
-namespace margelo::nitro::nitrovector { struct RectJS; }
 
 #include "Vec2JS.hpp"
-#include <memory>
-#include "HybridPathSpec.hpp"
-#include "RectJS.hpp"
-#include <vector>
 #include <string>
 
 namespace margelo::nitro::nitrovector {
@@ -61,19 +53,7 @@ namespace margelo::nitro::nitrovector {
       virtual void moveTo(const Vec2JS& point) = 0;
       virtual void lineTo(const Vec2JS& point) = 0;
       virtual void curveTo(const Vec2JS& cp1, const Vec2JS& cp2, const Vec2JS& cp3) = 0;
-      virtual Vec2JS pointAt(double t) = 0;
-      virtual Vec2JS tangentAt(double t) = 0;
-      virtual Vec2JS normalAt(double t) = 0;
-      virtual std::shared_ptr<HybridPathSpec> offset(double distance) = 0;
-      virtual std::shared_ptr<HybridPathSpec> unite(const std::shared_ptr<HybridPathSpec>& otherPath) = 0;
-      virtual std::shared_ptr<HybridPathSpec> subtract(const std::shared_ptr<HybridPathSpec>& otherPath) = 0;
-      virtual std::shared_ptr<HybridPathSpec> intersect(const std::shared_ptr<HybridPathSpec>& otherPath) = 0;
       virtual void close() = 0;
-      virtual RectJS getBounds() = 0;
-      virtual double pointCount() = 0;
-      virtual double getLength() = 0;
-      virtual double curvatureAt(double t) = 0;
-      virtual std::vector<Vec2JS> flatten() = 0;
       virtual std::string toSvgString() = 0;
 
     protected:

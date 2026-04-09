@@ -1,6 +1,6 @@
 #include "PathSimplifier.h"
 #include "../math/Primitives.h"
-
+#include <vector>
 std::vector<Vec2> PathSimplifier::simplifyPolyline(std::vector<Vec2> points, double epsilon)
 {
     if (points.size() < 3)

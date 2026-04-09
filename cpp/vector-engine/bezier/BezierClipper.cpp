@@ -1,5 +1,5 @@
 #include "BezierClipper.h"
-
+#include <vector>
 std::vector<Intersection> BezierClipper::findIntersections(const CubicBezier c1,
                                                            const CubicBezier c2,
                                                            double tolerance)

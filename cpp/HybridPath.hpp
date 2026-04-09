@@ -3,8 +3,7 @@
 #include "./vector-engine/path/CompoundPath.h"
 namespace margelo::nitro::nitrovector
 {
-    class HybridPath : public HybridPathSpec,
-                       public std::enable_shared_from_this<HybridPath>
+    class HybridPath : public HybridPathSpec
     {
     public:
         HybridPath() : HybridObject(TAG) {};

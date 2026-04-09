@@ -1,6 +1,6 @@
 #pragma once
 #include "CubicBezier.h"
-
+#include <vector>
 class ArcLengthTable
 {
     std::vector<double> lengths_;

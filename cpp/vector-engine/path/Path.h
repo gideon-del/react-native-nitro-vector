@@ -1,6 +1,7 @@
 #pragma once
 #include "Segment.h"
 #include "../ops/Transform.h"
+#include <vector>
 class Path
 {
     std::vector<PathPoint> points_;

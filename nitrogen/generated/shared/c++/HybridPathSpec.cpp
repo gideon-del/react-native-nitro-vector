@@ -17,19 +17,7 @@ namespace margelo::nitro::nitrovector {
       prototype.registerHybridMethod("moveTo", &HybridPathSpec::moveTo);
       prototype.registerHybridMethod("lineTo", &HybridPathSpec::lineTo);
       prototype.registerHybridMethod("curveTo", &HybridPathSpec::curveTo);
-      prototype.registerHybridMethod("pointAt", &HybridPathSpec::pointAt);
-      prototype.registerHybridMethod("tangentAt", &HybridPathSpec::tangentAt);
-      prototype.registerHybridMethod("normalAt", &HybridPathSpec::normalAt);
-      prototype.registerHybridMethod("offset", &HybridPathSpec::offset);
-      prototype.registerHybridMethod("unite", &HybridPathSpec::unite);
-      prototype.registerHybridMethod("subtract", &HybridPathSpec::subtract);
-      prototype.registerHybridMethod("intersect", &HybridPathSpec::intersect);
       prototype.registerHybridMethod("close", &HybridPathSpec::close);
-      prototype.registerHybridMethod("getBounds", &HybridPathSpec::getBounds);
-      prototype.registerHybridMethod("pointCount", &HybridPathSpec::pointCount);
-      prototype.registerHybridMethod("getLength", &HybridPathSpec::getLength);
-      prototype.registerHybridMethod("curvatureAt", &HybridPathSpec::curvatureAt);
-      prototype.registerHybridMethod("flatten", &HybridPathSpec::flatten);
       prototype.registerHybridMethod("toSvgString", &HybridPathSpec::toSvgString);
     });
   }
