@@ -1,6 +1,6 @@
 {
   "name": "react-native-nitro-vector",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "description": "High-performance vector path engine for React Native, powered by Nitro Modules",
   "main": "lib/index",
   "module": "lib/index",
@@ -38,18 +38,24 @@
   },
   "keywords": [
     "react-native",
-    "nitro"
+    "nitro",
+    "nitro-modules",
+    "vector",
+    "svg",
+    "bezier",
+    "path",
+    "graphics"
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mrousavy/nitro.git"
+    "url": "git+https://github.com/gideon-del/react-native-nitro-vector"
   },
-  "author": "Marc Rousavy <me@mrousavy.com> (https://github.com/mrousavy)",
+  "author": "Gideon Dev  (https://github.com/gideon-del)",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/mrousavy/nitro/issues"
+    "url": "https://github.com/gideon-del/react-native-nitro-vector/issues"
   },
-  "homepage": "https://github.com/mrousavy/nitro#readme",
+  "homepage": "https://github.com/gideon-del/react-native-nitro-vector#readme",
   "publishConfig": {
     "registry": "https://registry.npmjs.org/"
   },

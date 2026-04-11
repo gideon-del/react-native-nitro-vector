@@ -4,6 +4,8 @@
 #include <algorithm>
 CompoundPath SVGPathParser::parse(const std::string &d)
 {
+    if (d.empty() || d.find_first_not_of(" \t\n\r,") == std::string::npos)
+        throw std::runtime_error("SVG path string is empty");
     CompoundPath result;
     Path currentPath;
     Vec2 currentPos{0, 0};
@@ -20,7 +22,10 @@ CompoundPath SVGPathParser::parse(const std::string &d)
         char cmd = d[i++];
         bool relative = std::islower(cmd);
         cmd = std::toupper(cmd);
-
+        if (result.subpathCount() == 0 && currentPath.pointCount() == 0 && cmd != 'M')
+            throw std::runtime_error(
+                "SVG path must begin with 'M' or 'm', got '" +
+                std::string(1, d[i - 1]) + "'");
         switch (cmd)
         {
         case 'M':
@@ -232,6 +237,9 @@ CompoundPath SVGPathParser::parse(const std::string &d)
             }
             break;
         }
+        default:
+            throw std::runtime_error(
+                "Unknown SVG command '" + std::string(1, d[i - 1]) + "'");
         }
 
         lastCmd = cmd;
@@ -292,12 +300,30 @@ void SVGPathParser::skipWhitespace(const std::string &s, size_t &i)
 double SVGPathParser::readNumber(const std::string &s, size_t &i)
 {
     skipWhitespace(s, i);
+    if (i >= s.length())
+        throw std::runtime_error("Expected number but reached end of path string");
+
+    if (!std::isdigit(s[i]) && s[i] != '-' && s[i] != '+' && s[i] != '.')
+        throw std::runtime_error(
+            "Expected number but got '" + std::string(1, s[i]) +
+            "' at position " + std::to_string(i));
     size_t start = i;
     if (s[i] == '-' || s[i] == '+')
         i++;
     while (i < s.length() && (std::isdigit(s[i]) || s[i] == '.'))
         i++;
-    return std::stod(s.substr(start, i - start));
+
+    std::string numStr = s.substr(start, i - start);
+
+    try
+    {
+        return std::stod(numStr);
+    }
+    catch (const std::exception &e)
+    {
+        throw std::runtime_error(
+            "Invalid number '" + numStr + "' at position " + std::to_string(start));
+    }
 }
 
 Vec2 SVGPathParser::readPoint(const std::string &s, size_t &i)
