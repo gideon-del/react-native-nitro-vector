@@ -58,4 +58,25 @@ namespace margelo::nitro::nitrovector
         Path &path = _compoundPath.subpathAt(_compoundPath.subpathCount() - 1);
         path.close();
     }
+
+    RectJS HybridPath::getBounds()
+    {
+        Rect bounds = _compoundPath.bounds();
+
+        return RectJS{bounds.width, bounds.height, bounds.x, bounds.y};
+    }
+
+    double HybridPath::getLength()
+    {
+        return _compoundPath.length();
+    }
+
+    double HybridPath::getArea()
+    {
+        return _compoundPath.area();
+    }
+    double HybridPath::pointCount()
+    {
+        return _compoundPath.pointCount();
+    }
 }

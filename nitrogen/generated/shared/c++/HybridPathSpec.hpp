@@ -15,8 +15,11 @@
 
 // Forward declaration of `Vec2JS` to properly resolve imports.
 namespace margelo::nitro::nitrovector { struct Vec2JS; }
+// Forward declaration of `RectJS` to properly resolve imports.
+namespace margelo::nitro::nitrovector { struct RectJS; }
 
 #include "Vec2JS.hpp"
+#include "RectJS.hpp"
 #include <string>
 
 namespace margelo::nitro::nitrovector {
@@ -54,6 +57,10 @@ namespace margelo::nitro::nitrovector {
       virtual void lineTo(const Vec2JS& point) = 0;
       virtual void curveTo(const Vec2JS& cp1, const Vec2JS& cp2, const Vec2JS& cp3) = 0;
       virtual void close() = 0;
+      virtual RectJS getBounds() = 0;
+      virtual double pointCount() = 0;
+      virtual double getLength() = 0;
+      virtual double getArea() = 0;
       virtual std::string toSvgString() = 0;
 
     protected:

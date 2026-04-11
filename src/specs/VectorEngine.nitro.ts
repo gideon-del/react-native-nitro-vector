@@ -30,9 +30,10 @@ export interface Path extends HybridObject<{
   // intersect(otherPath: Path): Path
 
   close(): void
-  // getBounds(): RectJS
-  // pointCount(): number
-  // getLength(): number
+  getBounds(): RectJS
+  pointCount(): number
+  getLength(): number
+  getArea(): number
   // curvatureAt(t: number): number
   // flatten(): Vec2JS[]
   toSvgString(): string

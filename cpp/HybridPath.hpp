@@ -11,6 +11,10 @@ namespace margelo::nitro::nitrovector
         void moveTo(const Vec2JS &point) override;
         void lineTo(const Vec2JS &point) override;
         void curveTo(const Vec2JS &cp1, const Vec2JS &cp2, const Vec2JS &cp3) override;
+        RectJS getBounds() override;
+        double getLength() override;
+        double getArea() override;
+        double pointCount() override;
         std::string toSvgString() override;
         void close() override;
 

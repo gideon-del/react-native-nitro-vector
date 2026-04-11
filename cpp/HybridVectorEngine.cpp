@@ -14,13 +14,6 @@ namespace margelo::nitro::nitrovector
             return std::make_shared<HybridPath>();
         }
 
-        try
-        {
-            return std::make_shared<HybridPath>(SVGPathParser::parse(d));
-        }
-        catch (const std::exception &e)
-        {
-            return std::make_shared<HybridPath>();
-        }
+        return std::make_shared<HybridPath>(SVGPathParser::parse(d));
     }
 }

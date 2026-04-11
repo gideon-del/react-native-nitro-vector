@@ -18,6 +18,39 @@ void CompoundPath::setFillRule(FillRule rule)
 {
     fillRule_ = rule;
 }
+double CompoundPath::length()
+{
+    double totalLen = 0;
+
+    for (const auto &path : subpaths_)
+    {
+        totalLen += path.length();
+    }
+
+    return totalLen;
+}
+double CompoundPath::area()
+{
+    double totalArea = 0;
+
+    for (auto &path : subpaths_)
+    {
+        totalArea += path.area();
+    }
+
+    return totalArea;
+}
+double CompoundPath::pointCount()
+{
+    double totalPoints = 0;
+
+    for (auto &path : subpaths_)
+    {
+        totalPoints += path.pointCount();
+    }
+
+    return totalPoints;
+}
 
 FillRule CompoundPath::fillRule() const { return fillRule_; }
 Rect CompoundPath::bounds() const

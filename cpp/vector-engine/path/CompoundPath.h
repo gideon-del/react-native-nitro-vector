@@ -26,6 +26,9 @@ public:
     Rect bounds() const;
     int windingNumber(Vec2 point) const;
     bool contains(Vec2 point) const;
+    double length();
+    double area();
+    double pointCount();
     static int pathWindingNumber(const Path &path, Vec2 point);
 
 private:

@@ -18,6 +18,10 @@ namespace margelo::nitro::nitrovector {
       prototype.registerHybridMethod("lineTo", &HybridPathSpec::lineTo);
       prototype.registerHybridMethod("curveTo", &HybridPathSpec::curveTo);
       prototype.registerHybridMethod("close", &HybridPathSpec::close);
+      prototype.registerHybridMethod("getBounds", &HybridPathSpec::getBounds);
+      prototype.registerHybridMethod("pointCount", &HybridPathSpec::pointCount);
+      prototype.registerHybridMethod("getLength", &HybridPathSpec::getLength);
+      prototype.registerHybridMethod("getArea", &HybridPathSpec::getArea);
       prototype.registerHybridMethod("toSvgString", &HybridPathSpec::toSvgString);
     });
   }
